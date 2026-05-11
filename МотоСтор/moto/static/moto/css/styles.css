@@ -1,0 +1,456 @@
+/* ========== RESET & GLOBAL ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    font-family: 'Segoe UI', system-ui, -apple-system, 'Inter', 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    color: #1e293b;
+    background: #fefaf5;
+    scroll-behavior: smooth;
+}
+
+a {
+    color: #0066cc;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+a:hover {
+    color: #cc2e1a;
+    text-decoration: underline;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.12);
+    transition: transform 0.25s ease, box-shadow 0.25s;
+}
+img:hover {
+    transform: scale(1.01);
+    box-shadow: 0 20px 28px -12px rgba(0, 0, 0, 0.18);
+}
+
+img.img-article-left {
+    max-width: 280px;
+    height: auto;
+    float: left;
+    padding: 0 20px 12px 0;
+    shape-margin: 12px;
+}
+
+img.img-article-left.thumb {
+    max-width: 140px;
+    border-radius: 28px;
+}
+
+/* ========== КНОПКА "ЧИТАТЬ ДАЛЕЕ" ========== */
+p.link-read-post {
+    text-align: right;
+    margin-top: 1rem;
+}
+p.link-read-post a {
+    display: inline-block;
+    padding: 0.7rem 1.9rem;
+    background: linear-gradient(135deg, #f5a623, #f5b542);
+    color: white;
+    font-weight: 600;
+    border-radius: 60px;
+    font-size: 0.9rem;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 12px rgba(245, 166, 35, 0.25);
+    transition: all 0.2s;
+    text-decoration: none;
+}
+p.link-read-post a:hover {
+    background: linear-gradient(135deg, #e5941a, #ef9e2e);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 20px rgba(245, 166, 35, 0.3);
+    text-decoration: none;
+}
+
+/* ========== ПАНЕЛЬ СТАТЬИ ========== */
+div.article-panel {
+    background: #f1f4f9;
+    padding: 8px 18px;
+    border-radius: 60px;
+    margin-bottom: 20px;
+    font-size: 0.85rem;
+    color: #2c3e4e;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+div.article-panel p {
+    margin: 0;
+}
+
+/* ========== СПИСОК СТАТЕЙ ========== */
+ul.list-articles {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+ul.list-articles li {
+    background: #ffffff;
+    margin-bottom: 28px;
+    padding: 24px 28px;
+    border-radius: 32px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s;
+    border: 1px solid #f0e7dc;
+}
+ul.list-articles li:hover {
+    border-color: #ffda9e;
+    box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.08);
+}
+
+/* ========== LAYOUT ========== */
+.table-page {
+    width: 100%;
+    min-height: 100vh;
+    display: table;
+}
+
+.table-content {
+    width: 100%;
+    display: table;
+}
+
+/* ========== HEADER ========== */
+.header {
+    background: #0f172a;
+    padding: 0 2rem;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.15);
+}
+
+.logo {
+    background: url('../images/logo.png') no-repeat center;
+    background-size: contain;
+    width: 60px;
+    height: 60px;
+    transition: transform 0.2s;
+}
+.logo:hover {
+    transform: scale(1.05);
+}
+
+ul.mainmenu {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+}
+ul.mainmenu li {
+    display: inline-block;
+}
+ul.mainmenu li a {
+    color: #fdc073;
+    font-weight: 500;
+    font-size: 1.05rem;
+    padding: 0.5rem 0;
+    transition: 0.2s;
+}
+ul.mainmenu li a:hover {
+    color: #ffbc5e;
+    text-decoration: none;
+    border-bottom: 2px solid #ffbc5e;
+}
+ul.mainmenu li.last {
+    margin-right: 0;
+}
+
+.clear {
+    clear: both;
+}
+
+/* ========== SIDEBAR ========== */
+.left-chapters {
+    background: #fef8ef;
+    border-right: 1px solid #f0e2d0;
+    width: 260px;
+    padding: 2rem 1rem;
+    vertical-align: top;
+}
+.left-chapters ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.left-chapters ul li {
+    margin: 1.2rem 0;
+    font-weight: 500;
+}
+.left-chapters ul li.selected {
+    color: #cc5a2a;
+    border-left: 4px solid #f5a623;
+    padding-left: 12px;
+    margin-left: -12px;
+}
+.left-chapters ul li a {
+    color: #3a2c1f;
+    font-size: 1rem;
+    transition: 0.2s;
+    display: block;
+}
+.left-chapters ul li a:hover {
+    color: #cc2e1a;
+    transform: translateX(4px);
+    text-decoration: none;
+}
+
+/* ========== TAGS ========== */
+ul.tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+    margin-top: 20px;
+    padding: 0;
+}
+ul.tags-list li {
+    margin: 0;
+}
+ul.tags-list li a {
+    display: inline-block;
+    padding: 6px 16px;
+    background: #f1ede8;
+    border-radius: 40px;
+    font-size: 0.8rem;
+    color: #946b41;
+    transition: 0.2s;
+    text-decoration: none;
+}
+ul.tags-list li a:hover {
+    background: #f5a623;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* ========== CONTENT ========== */
+.content {
+    padding: 40px 40px 40px 48px;
+    background: #fffdf9;
+    vertical-align: top;
+}
+
+.content-text {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: #2a241e;
+}
+.content-text h1 {
+    font-size: 2.2rem;
+    margin-bottom: 1.2rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+.content-text h2 {
+    font-size: 1.6rem;
+    margin: 1.5rem 0 1rem;
+    color: #2d3e50;
+}
+
+/* ========== BREADCRUMBS ========== */
+ul.breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    margin-bottom: 28px;
+    padding: 0;
+    font-size: 0.9rem;
+    color: #8b6b4a;
+}
+ul.breadcrumbs li {
+    display: inline-flex;
+    align-items: center;
+}
+ul.breadcrumbs li:not(:last-child):after {
+    content: "›";
+    margin: 0 10px;
+    color: #c9ae8a;
+    font-size: 1.2rem;
+}
+ul.breadcrumbs li a {
+    color: #b45f2b;
+    text-decoration: none;
+}
+ul.breadcrumbs li a:hover {
+    color: #cc2e1a;
+}
+ul.breadcrumbs li.last {
+    color: #aa7e54;
+}
+
+/* ========== PAGINATION ========== */
+ul.control {
+    display: flex;
+    justify-content: space-between;
+    list-style: none;
+    margin-top: 48px;
+    padding: 20px 0 0;
+    border-top: 1px solid #efe2d2;
+}
+ul.control li a {
+    font-weight: 500;
+    background: #f4eee7;
+    padding: 8px 20px;
+    border-radius: 60px;
+    transition: 0.2s;
+    text-decoration: none;
+}
+ul.control li a:hover {
+    background: #f5a623;
+    color: white;
+    text-decoration: none;
+}
+
+/* ========== FOOTER ========== */
+#footer {
+    background: #121826;
+    color: #bcae9a;
+    padding: 1.4rem 2rem;
+    text-align: center;
+    font-size: 0.85rem;
+}
+#footer a {
+    color: #f5bc70;
+    text-decoration: underline;
+}
+#footer a:hover {
+    color: #ffd699;
+}
+
+/* ========== ФОРМЫ ========== */
+.form-input {
+    width: 100%;
+    max-width: 340px;
+    padding: 12px 16px;
+    border-radius: 28px;
+    border: 1px solid #dfd2c2;
+    font-size: 0.9rem;
+    transition: 0.2s;
+    background: white;
+}
+.form-input:focus {
+    outline: none;
+    border-color: #f5a623;
+    box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.2);
+}
+.form-label {
+    display: inline-block;
+    min-width: 140px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+.form-error ul {
+    color: #c72a1f;
+    list-style: none;
+    margin-top: 6px;
+    padding: 0;
+}
+.form-button {
+    background: #f5a623;
+    border: none;
+    padding: 10px 28px;
+    border-radius: 40px;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+    font-size: 0.9rem;
+}
+.form-button:hover {
+    background: #e08e1a;
+    transform: translateY(-1px);
+}
+
+/* ========== ЦИТАТЫ ========== */
+.quote {
+    background: #fef2e0;
+    padding: 18px 20px 18px 56px;
+    border-left: 5px solid #f5a623;
+    border-radius: 28px;
+    font-style: italic;
+    margin: 24px 0;
+    position: relative;
+}
+.quote:before {
+    content: "“";
+    font-size: 3rem;
+    color: #f5a623;
+    position: absolute;
+    left: 15px;
+    top: 10px;
+}
+
+/* ========== АДАПТИВНОСТЬ ========== */
+@media (max-width: 780px) {
+    .header {
+        flex-direction: column;
+        height: auto;
+        padding: 1rem;
+    }
+
+    ul.mainmenu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 0.5rem;
+    }
+
+    .left-chapters {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #eedccb;
+    }
+
+    .content {
+        padding: 28px 20px;
+    }
+
+    img.img-article-left {
+        float: none;
+        display: block;
+        margin: 0 auto 20px auto;
+        padding: 0;
+    }
+
+    .table-page, .table-content {
+        display: block;
+    }
+
+    .table-page td, .table-content td {
+        display: block;
+    }
+}
+
+/* ========== АНИМАЦИИ ========== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.content-text {
+    animation: fadeIn 0.5s ease-out;
+}

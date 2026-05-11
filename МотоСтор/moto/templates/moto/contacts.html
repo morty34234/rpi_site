@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>{{title}}</h1>
+
+ <main class="contacts-page">
+    <div class="container">
+      <div class="contacts__grid">
+        <div class="contacts__info">
+          <h2>Магазин мототехники «МотоСтор»</h2>
+          <p><strong>Адрес:</strong> Республика Татарстан, Казань, Проспект Победы, дом 151</p>
+          <p><strong>Телефон:</strong> +7 (495) 123-45-67</p>
+          <p><strong>Email:</strong> info@motostore.ru</p>
+          <p><strong>Режим работы:</strong><br>
+            Пн–Пт: 10:00–20:00<br>
+            Сб–Вс: 11:00–19:00</p>
+        </div>
+            <div style="position:relative;overflow:hidden;">
+          <a href="https://yandex.ru/maps/43/kazan/?utm_medium=mapframe&utm_source=maps" style="color:#eee;font-size:12px;position:absolute;top:0px;">Казань</a>
+          <a href="https://yandex.ru/maps/43/kazan/house/prospekt_pobedy_151/YEAYdAZoS0wHQFtvfXt5dnRhYw==/?ll=49.218290%2C55.787827&utm_medium=mapframe&utm_source=maps&z=16" style="color:#eee;font-size:12px;position:absolute;top:14px;">Проспект Победы, 151 — Яндекс Карты</a>
+          <iframe src="https://yandex.ru/map-widget/v1/?ll=49.218290%2C55.787827&mode=search&ol=geo&ouri=ymapsbm1%3A%2F%2Fgeo%3Fdata%3DCgo0ODkzODY3NjY2EnzQoNC-0YHRgdC40Y8sINCg0LXRgdC_0YPQsdC70LjQutCwINCi0LDRgtCw0YDRgdGC0LDQvSAo0KLQsNGC0LDRgNGB0YLQsNC9KSwg0JrQsNC30LDQvdGMLCDQv9GA0L7RgdC_0LXQutGCINCf0L7QsdC10LTRiywgMTUxIgoNh99EQhW8Jl9C&z=16" width="560" height="400" frameborder="1" allowfullscreen="true" style="position:relative;">
+          </iframe>
+        </div>
+
+        <div class="contacts__form">
+          <h2>Напишите нам</h2>
+          <form class="form">
+            <label>
+              <span>Имя</span>
+              <input type="text" required />
+            </label>
+            <label>
+              <span>Email</span>
+              <input type="email" required />
+            </label>
+            <label>
+              <span>Сообщение</span>
+              <textarea rows="4" required></textarea>
+            </label>
+            <button type="submit" class="btn">Отправить</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+{% endblock %}
